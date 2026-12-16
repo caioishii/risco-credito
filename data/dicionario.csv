@@ -1,0 +1,57 @@
+coluna,codigo,significado
+status_conta,A11,saldo menor que 0 DM
+status_conta,A12,saldo entre 0 e 200 DM
+status_conta,A13,saldo de 200 DM ou mais
+status_conta,A14,sem conta corrente
+historico_credito,A30,nenhum crédito ou todos pagos em dia
+historico_credito,A31,todos os créditos neste banco pagos em dia
+historico_credito,A32,créditos atuais pagos em dia até agora
+historico_credito,A33,atrasos no passado
+historico_credito,A34,conta crítica ou créditos em outros bancos
+finalidade,A40,carro novo
+finalidade,A41,carro usado
+finalidade,A42,móveis e equipamentos
+finalidade,A43,rádio e televisão
+finalidade,A44,eletrodomésticos
+finalidade,A45,consertos
+finalidade,A46,educação
+finalidade,A47,férias
+finalidade,A48,requalificação profissional
+finalidade,A49,negócios
+finalidade,A410,outros
+poupanca,A61,menos de 100 DM
+poupanca,A62,entre 100 e 500 DM
+poupanca,A63,entre 500 e 1000 DM
+poupanca,A64,1000 DM ou mais
+poupanca,A65,desconhecida ou sem poupança
+tempo_emprego,A71,desempregado
+tempo_emprego,A72,menos de 1 ano
+tempo_emprego,A73,entre 1 e 4 anos
+tempo_emprego,A74,entre 4 e 7 anos
+tempo_emprego,A75,7 anos ou mais
+sexo_estado_civil,A91,homem divorciado ou separado
+sexo_estado_civil,A92,"mulher divorciada, separada ou casada"
+sexo_estado_civil,A93,homem solteiro
+sexo_estado_civil,A94,homem casado ou viúvo
+sexo_estado_civil,A95,mulher solteira
+outros_devedores,A101,nenhum
+outros_devedores,A102,co-requerente
+outros_devedores,A103,fiador
+propriedade,A121,imóvel
+propriedade,A122,poupança habitacional ou seguro de vida
+propriedade,A123,carro ou outro bem
+propriedade,A124,desconhecida ou nenhuma
+outros_parcelamentos,A141,banco
+outros_parcelamentos,A142,lojas
+outros_parcelamentos,A143,nenhum
+moradia,A151,aluguel
+moradia,A152,própria
+moradia,A153,de graça
+emprego,A171,desempregado ou não qualificado (não residente)
+emprego,A172,não qualificado (residente)
+emprego,A173,empregado qualificado ou funcionário
+emprego,A174,"gerente, autônomo ou altamente qualificado"
+telefone,A191,não
+telefone,A192,sim
+trabalhador_estrangeiro,A201,sim
+trabalhador_estrangeiro,A202,não
