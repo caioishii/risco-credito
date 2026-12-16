@@ -2,6 +2,8 @@
 
 Modelo de machine learning que classifica clientes como bom ou mau pagador, usando o dataset German Credit. O projeto tem dois notebooks (exploração e comparação de modelos) e um app em Streamlit para simular um cliente.
 
+App publicado: https://risco-credito-caioishii.streamlit.app
+
 ## Problema
 
 Um banco quer saber, antes de aprovar um empréstimo, se o cliente tem chance de não pagar. Os dois erros possíveis não custam o mesmo: aprovar um mau pagador faz o banco perder o dinheiro emprestado, enquanto recusar um bom pagador só faz perder o lucro daquele cliente. Por isso, além das métricas comuns, o modelo foi avaliado pelo custo dos erros.
