@@ -1,0 +1,52 @@
+#!/bin/sh
+# Roda antes de cada commit e barra arquivos .env e textos com cara de chave ou senha.
+# Para ativar depois de clonar: git config core.hooksPath .githooks
+
+bloqueado=0
+
+# Chaves de serviços conhecidos: Google (AIza...), OpenAI/Anthropic (sk-...),
+# GitHub (ghp_...) e chaves privadas
+CHAVES='AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE KEY'
+
+# Senha ou chave com o valor escrito direto, entre aspas: senha = "abc..."
+SENHAS='(api_key|password|secret|senha|token)[A-Za-z_]*["'"'"']?[[:space:]]*[=:][[:space:]]*["'"'"'][A-Za-z0-9+/_-]{12,}'
+# Em arquivos de configuração o valor pode vir sem aspas: password=abc...
+# Valores que começam com $ (como ${DB_PASSWORD}) são referências e passam.
+SENHAS_CONFIG='(api_key|password|secret|senha|token)[A-Za-z_]*[[:space:]]*[=:][[:space:]]*["'"'"']?[A-Za-z0-9+/_-]{12,}'
+
+for arquivo in $(git diff --cached --name-only --diff-filter=ACM); do
+    case "$arquivo" in
+        *.env.example) continue ;;
+        .env | */.env | *.env)
+            echo "BLOQUEADO: $arquivo é um arquivo de senhas e não pode ir para o Git."
+            bloqueado=1
+            continue ;;
+    esac
+
+    # Só as linhas que este commit adiciona
+    novas=$(git diff --cached -U0 -- "$arquivo" | grep '^+' | grep -v '^+++')
+
+    if echo "$novas" | grep -E -q "$CHAVES"; then
+        echo "BLOQUEADO: $arquivo parece ter uma chave de API ou chave privada."
+        bloqueado=1
+    elif echo "$novas" | grep -E -i -q "$SENHAS"; then
+        echo "BLOQUEADO: $arquivo parece ter uma senha ou chave escrita no código."
+        bloqueado=1
+    else
+        case "$arquivo" in
+            *.properties | *.yml | *.yaml | *.ini | *.cfg | *.conf | *.toml)
+                if echo "$novas" | grep -E -i -q "$SENHAS_CONFIG"; then
+                    echo "BLOQUEADO: $arquivo parece ter uma senha ou chave na configuração."
+                    bloqueado=1
+                fi ;;
+        esac
+    fi
+done
+
+if [ "$bloqueado" -eq 1 ]; then
+    echo ""
+    echo "Commit cancelado. Coloque o valor no .env e leia com uma variável de ambiente."
+    echo "Se for um falso positivo (um exemplo de documentação, por exemplo), confira com"
+    echo "calma e faça o commit com: git commit --no-verify"
+    exit 1
+fi

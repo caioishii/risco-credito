@@ -43,6 +43,14 @@ streamlit run app.py
 
 O app usa o modelo já salvo em `modelo/`. Para treinar de novo, basta rodar o `notebooks/02_modelos.ipynb` do início ao fim.
 
+## Proteção contra senhas no Git
+
+O repositório tem um script em `.githooks/pre-commit` que roda antes de cada commit. Ele cancela o commit se encontrar um arquivo `.env` ou algum texto com cara de senha ou chave de API. Para ativar depois de clonar:
+
+```
+git config core.hooksPath .githooks
+```
+
 ## O que foi feito
 
 1. **Exploração** (`01_exploracao.ipynb`): tamanho da base, tipos, nulos, balanceamento e relação das colunas com o alvo. O status da conta corrente e a poupança foram as colunas que mais separaram bons e maus pagadores.

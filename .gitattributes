@@ -1,0 +1,3 @@
+* text=auto
+# Scripts do Git precisam de fim de linha LF, senão o sh não roda
+.githooks/* text eol=lf
