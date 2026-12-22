@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from dados import carregar_dados
+from decisao import classificar
 
 ROTULOS = {
     "status_conta": "Status da conta corrente",
@@ -101,10 +102,11 @@ with aba_simular:
         dados_cliente = pd.DataFrame([cliente])[base.columns]
         probabilidade = modelo.predict_proba(dados_cliente)[0, 1]
 
-        if probabilidade >= limiar:
-            st.error("Classe prevista: mau pagador")
+        classe = classificar(probabilidade, limiar)
+        if classe == "mau pagador":
+            st.error(f"Classe prevista: {classe}")
         else:
-            st.success("Classe prevista: bom pagador")
+            st.success(f"Classe prevista: {classe}")
         st.write(f"Probabilidade de ser mau pagador: **{probabilidade:.0%}**")
         st.caption(f"O modelo classifica como mau pagador quando essa probabilidade é {limiar:.0%} ou mais. "
                    "O motivo está na aba Sobre o modelo.")
