@@ -1,8 +1,17 @@
 # Risco de crédito
 
+[![Testes](https://github.com/caioishii/risco-credito/actions/workflows/testes.yml/badge.svg)](https://github.com/caioishii/risco-credito/actions/workflows/testes.yml)
+
 Modelo de machine learning que classifica clientes como bom ou mau pagador, usando o dataset German Credit. O projeto tem dois notebooks (exploração e comparação de modelos) e um app em Streamlit para simular um cliente.
 
 App publicado: https://risco-credito-caioishii.streamlit.app
+
+O app dorme quando fica um tempo sem visitas. Se isso acontecer, clique no botão para acordar e espere cerca de um minuto.
+
+No teste com 200 clientes, o modelo encontrou 53 dos 60 maus pagadores.
+Baixar o limiar de decisão de 0,50 para 0,15 reduziu o custo dos erros de 156 para 111, mas o modelo passou a recusar mais bons pagadores.
+
+![App com a previsão de um cliente](imagens/app.png)
 
 ## Problema
 
@@ -41,6 +50,14 @@ App:
 streamlit run app.py
 ```
 
+Testes:
+
+```
+pytest
+```
+
+Eles conferem o carregamento dos dados, a probabilidade devolvida pelo modelo salvo e a decisão pelo limiar. O GitHub Actions roda os testes a cada push.
+
 O app usa o modelo já salvo em `modelo/`. Para treinar de novo, basta rodar o `notebooks/02_modelos.ipynb` do início ao fim.
 
 ## Proteção contra senhas no Git
@@ -75,6 +92,10 @@ Métricas no teste (200 clientes, 60 maus pagadores). O mau pagador é a classe 
 ROC-AUC na validação cruzada (treino): regressão logística 0,771, árvore de decisão 0,702 e random forest 0,791.
 
 O modelo escolhido foi a **regressão logística com limiar de 0,15**. Ela e a random forest ficaram praticamente empatadas (com 200 clientes no teste, a diferença de 5 no custo equivale a um mau pagador a mais aprovado). Escolhi a regressão logística por ser mais simples, gerar um arquivo menor e permitir ler o efeito de cada variável pelos coeficientes. Com esse limiar ela encontra 53 dos 60 maus pagadores do teste, mas recusa muitos bons pagadores (acurácia de 0,585).
+
+![Matriz de confusão no teste, com limiar de 0,15](imagens/matriz_confusao.png)
+
+O gráfico é gerado pelo `matriz_confusao.py`, a partir do modelo salvo.
 
 As variáveis que mais aumentam a chance de mau pagador são crédito para educação, não ter propriedade conhecida, saldo negativo na conta e poupança de menos de 100 DM. As que mais diminuem são não ter conta corrente, histórico "conta crítica ou créditos em outros bancos" e crédito para carro usado.
 
